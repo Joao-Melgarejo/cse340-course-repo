@@ -1,5 +1,5 @@
--- W02 complete setup: run once against an empty course database.
--- For an existing W02 database, use migrations/w2-add-categories.sql instead.
+-- Complete setup: run once against an empty course database.
+-- For existing tables, apply the corresponding migrations instead.
 -- No DROP or TRUNCATE: existing data is never silently erased.
 BEGIN;
 
@@ -81,6 +81,25 @@ OR (c.name = 'Educational' AND p.title IN
 OR (c.name = 'Community Service' AND p.title = 'Senior Companion Visit')
 ON CONFLICT (project_id, category_id) DO NOTHING;
 
+CREATE TABLE public.roles (
+    role_id SERIAL PRIMARY KEY,
+    role_name VARCHAR(50) UNIQUE NOT NULL,
+    role_description TEXT
+);
+
+INSERT INTO public.roles (role_name, role_description)
+VALUES ('user', 'Standard user with basic access'),
+       ('admin', 'Administrator with full system access');
+
+CREATE TABLE public.users (
+    user_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role_id INTEGER NOT NULL REFERENCES public.roles (role_id),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 COMMIT;
 
 -- Expected: 3 organizations, 15 projects, 5 projects per organization.
@@ -103,3 +122,5 @@ FROM public.project AS p
 WHERE NOT EXISTS (
     SELECT 1 FROM public.project_category AS pc WHERE pc.project_id = p.project_id
 );
+
+SELECT role_id, role_name, role_description FROM public.roles ORDER BY role_id;

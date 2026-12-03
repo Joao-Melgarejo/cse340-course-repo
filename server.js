@@ -32,8 +32,6 @@ app.use((req, res, next) => {
 
 // Static requests do not need sessions and must not consume flash messages.
 app.use(express.static(path.join(currentDirectory, "public")));
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
 
 const sessionSecret = process.env.SESSION_SECRET;
 if (!sessionSecret || sessionSecret.length < 32) {
@@ -56,6 +54,31 @@ app.use(
   }),
 );
 app.use(flash);
+app.use((req, res, next) => {
+  res.locals.user = req.session.user ?? null;
+  res.locals.isLoggedIn = Boolean(res.locals.user);
+  next();
+});
+
+// Reject browser writes from other origins, including sibling subdomains.
+app.use((req, res, next) => {
+  const origin = req.get("Origin");
+  const fetchSite = req.get("Sec-Fetch-Site");
+  const crossOrigin =
+    origin && origin !== `${req.protocol}://${req.get("Host")}`;
+  if (
+    req.method === "POST" &&
+    (crossOrigin || fetchSite === "cross-site" || fetchSite === "same-site")
+  ) {
+    const error = new Error("Cross-origin form submission rejected.");
+    error.status = 403;
+    return next(error);
+  }
+  return next();
+});
+
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 app.use(router);
 
 // Unmatched routes must explicitly enter the error-handling pipeline.
@@ -75,9 +98,10 @@ app.use((error, req, res, next) => {
     requestedStatus <= 599
       ? requestedStatus
       : 500;
-  const template = status === 404 ? "404" : status === 400 ? "400" : "500";
+  const template = [400, 403, 404].includes(status) ? String(status) : "500";
   const titles = {
     400: "Bad Request",
+    403: "Forbidden",
     404: "Page Not Found",
     500: "Server Error",
   };

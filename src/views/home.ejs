@@ -22,6 +22,9 @@
                 <a href="/projects">View Projects</a>
             </li>
         </ul>
+        <% if (isLoggedIn) { %>
+            <p><a href="/dashboard">My Dashboard</a></p>
+        <% } %>
     </main>
 
     <%- include('partials/footer') %>

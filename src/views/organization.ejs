@@ -19,6 +19,8 @@
         </ul>
     <% } %>
     <p class="back-link"><a href="/organizations">Back to all organizations</a></p>
-    <p><a href="/edit-organization/<%= organizationDetails.organization_id %>">Edit Organization</a></p>
+    <% if (user?.role_name === 'admin') { %>
+        <p><a href="/edit-organization/<%= organizationDetails.organization_id %>">Edit Organization</a></p>
+    <% } %>
 </main>
 <%- include('partials/footer') %>

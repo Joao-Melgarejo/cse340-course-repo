@@ -1,0 +1,9 @@
+<%- include('partials/header') %>
+<main id="main-content" tabindex="-1">
+    <h1><%= title %></h1>
+    <form action="/logout" method="POST" class="data-form">
+        <button type="submit">Log out</button>
+    </form>
+    <p class="back-link"><a href="/dashboard">Cancel</a></p>
+</main>
+<%- include('partials/footer') %>
