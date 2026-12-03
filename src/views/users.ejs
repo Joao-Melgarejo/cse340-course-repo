@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<main id="main-content" tabindex="-1">
+    <h1><%= title %></h1>
+    <% if (users.length === 0) { %>
+        <p>No users are registered yet.</p>
+    <% } else { %>
+        <table class="registered-users">
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% users.forEach(account => { %>
+                    <tr>
+                        <td><%= account.name %></td>
+                        <td><%= account.email %></td>
+                        <td><%= account.role_name %></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    <% } %>
+    <p class="back-link"><a href="/dashboard">Back to Dashboard</a></p>
+</main>
+<%- include('partials/footer') %>

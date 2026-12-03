@@ -3,5 +3,8 @@
     <h1><%= title %></h1>
     <p>Name: <%= name %></p>
     <p>Email: <%= email %></p>
+    <% if (user?.role_name === 'admin') { %>
+        <p><a href="/users">View Registered Users</a></p>
+    <% } %>
 </main>
 <%- include('partials/footer') %>

@@ -43,6 +43,7 @@ import {
   requireLogin,
   requireRole,
   showDashboard,
+  showUsersPage,
 } from "./controllers/users.js";
 import { validateId } from "./middleware/validate-id.js";
 
@@ -57,6 +58,7 @@ router.post("/login", loginValidation, processLoginForm);
 router.get("/logout", showLogoutForm);
 router.post("/logout", requireLogin, processLogout);
 router.get("/dashboard", requireLogin, showDashboard);
+router.get("/users", requireRole("admin", "/dashboard"), showUsersPage);
 router.get("/organizations", showOrganizationsPage);
 router.get("/organization/:id", validateId, showOrganizationDetailsPage);
 router.get("/projects", showProjectsPage);
