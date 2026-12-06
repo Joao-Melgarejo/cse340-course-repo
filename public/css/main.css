@@ -415,3 +415,7 @@ legend {
 .registered-users th:last-child {
   width: 23%;
 }
+
+.volunteer-section {
+  margin-top: 32px;
+}

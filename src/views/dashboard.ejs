@@ -6,5 +6,24 @@
     <% if (user?.role_name === 'admin') { %>
         <p><a href="/users">View Registered Users</a></p>
     <% } %>
+    <section class="volunteer-section" aria-labelledby="my-projects-heading">
+        <h2 id="my-projects-heading">My volunteer projects</h2>
+        <% if (projects.length === 0) { %>
+            <p>You haven't signed up for any projects yet.</p>
+            <a href="/projects">Browse upcoming projects</a>
+        <% } else { %>
+            <ul>
+                <% projects.forEach(project => { %>
+                    <li>
+                        <h3><a href="/project/<%= project.project_id %>"><%= project.title %></a></h3>
+                        <form method="post" action="/project/<%= project.project_id %>/volunteer/cancel">
+                            <input type="hidden" name="from" value="dashboard">
+                            <button type="submit" aria-label="Cancel signup for <%= project.title %>">Cancel signup</button>
+                        </form>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } %>
+    </section>
 </main>
 <%- include('partials/footer') %>

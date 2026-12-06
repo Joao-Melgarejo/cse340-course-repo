@@ -17,6 +17,21 @@
             </ul>
         <% } %>
     </section>
+    <% if (isLoggedIn) { %>
+        <section class="volunteer-section" aria-labelledby="volunteer-heading">
+            <h2 id="volunteer-heading">Volunteer</h2>
+            <% if (volunteering) { %>
+                <p>You are volunteering for this project.</p>
+                <form method="post" action="/project/<%= project.project_id %>/volunteer/cancel">
+                    <button type="submit">Cancel signup</button>
+                </form>
+            <% } else { %>
+                <form method="post" action="/project/<%= project.project_id %>/volunteer">
+                    <button type="submit">Volunteer for this project</button>
+                </form>
+            <% } %>
+        </section>
+    <% } %>
     <p class="back-link"><a href="/projects">Back to upcoming service projects</a></p>
     <% if (user?.role_name === 'admin') { %>
         <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a> | <a href="/assign-categories/<%= project.project_id %>">Edit Categories</a></p>

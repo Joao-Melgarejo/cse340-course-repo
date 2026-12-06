@@ -17,6 +17,7 @@
                 <li><a href="/projects"<% if (currentPath === '/projects' || currentPath.startsWith('/project/')) { %> aria-current="page"<% } %>>Projects</a></li>
                 <li><a href="/categories"<% if (currentPath === '/categories') { %> aria-current="page"<% } %>>Categories</a></li>
                 <% if (isLoggedIn) { %>
+                    <li><a href="/dashboard"<% if (currentPath === '/dashboard') { %> aria-current="page"<% } %>>Dashboard</a></li>
                     <li><a href="/logout"<% if (currentPath === '/logout') { %> aria-current="page"<% } %>>Logout</a></li>
                 <% } else { %>
                     <li><a href="/register"<% if (currentPath === '/register') { %> aria-current="page"<% } %>>Register</a></li>

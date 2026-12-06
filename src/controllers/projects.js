@@ -10,6 +10,11 @@ import {
   updateProject,
 } from "../models/projects.js";
 import { getCategoriesByProjectId } from "../models/categories.js";
+import {
+  isVolunteering,
+  addVolunteer,
+  removeVolunteer,
+} from "../models/volunteers.js";
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
 
@@ -26,7 +31,45 @@ const showProjectDetailsPage = async (req, res, next) => {
     return next(error);
   }
   const categories = await getCategoriesByProjectId(project.project_id);
-  res.render("project", { title: project.title, project, categories });
+  const volunteering = req.session.user
+    ? await isVolunteering(req.session.user.user_id, project.project_id)
+    : false;
+  res.render("project", {
+    title: project.title,
+    project,
+    categories,
+    volunteering,
+  });
+};
+
+const volunteerForProject = async (req, res) => {
+  const projectId = Number(req.params.id);
+  if (!(await getProjectDetails(projectId))) {
+    const error = new Error("Service project not found");
+    error.status = 404;
+    throw error;
+  }
+  const added = await addVolunteer(req.session.user.user_id, projectId);
+  req.flash(
+    added ? "success" : "info",
+    added ? "You signed up to volunteer." : "You are already signed up.",
+  );
+  res.redirect(303, `/project/${projectId}`);
+};
+
+const cancelVolunteering = async (req, res) => {
+  const projectId = Number(req.params.id);
+  const removed = await removeVolunteer(req.session.user.user_id, projectId);
+  req.flash(
+    removed ? "success" : "info",
+    removed
+      ? "Your signup was canceled."
+      : "You have no signup for this project.",
+  );
+  res.redirect(
+    303,
+    req.body?.from === "dashboard" ? "/dashboard" : `/project/${projectId}`,
+  );
 };
 
 const projectValidation = [
@@ -150,4 +193,6 @@ export {
   showEditProjectForm,
   processEditProjectForm,
   projectValidation,
+  volunteerForProject,
+  cancelVolunteering,
 };

@@ -18,6 +18,8 @@ import {
   showEditProjectForm,
   processEditProjectForm,
   projectValidation,
+  volunteerForProject,
+  cancelVolunteering,
 } from "./controllers/projects.js";
 import {
   showCategoriesPage,
@@ -63,6 +65,18 @@ router.get("/organizations", showOrganizationsPage);
 router.get("/organization/:id", validateId, showOrganizationDetailsPage);
 router.get("/projects", showProjectsPage);
 router.get("/project/:id", validateId, showProjectDetailsPage);
+router.post(
+  "/project/:id/volunteer",
+  requireLogin,
+  validateId,
+  volunteerForProject,
+);
+router.post(
+  "/project/:id/volunteer/cancel",
+  requireLogin,
+  validateId,
+  cancelVolunteering,
+);
 router.get("/categories", showCategoriesPage);
 router.get("/category/:id", validateId, showCategoryDetailsPage);
 router.get("/new-category", requireAdmin, showNewCategoryForm);

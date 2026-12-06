@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 import { body, validationResult } from "express-validator";
 import { authenticateUser, createUser, getAllUsers } from "../models/users.js";
+import { getVolunteerProjects } from "../models/volunteers.js";
 
 const emailValidation = body("email")
   .isString()
@@ -143,10 +144,11 @@ const requireRole =
     return res.redirect(303, deniedPath);
   };
 
-const showDashboard = (req, res) => {
-  const { name, email } = req.session.user;
+const showDashboard = async (req, res) => {
+  const { user_id, name, email } = req.session.user;
+  const projects = await getVolunteerProjects(user_id);
   res.set("Cache-Control", "no-store");
-  res.render("dashboard", { title: "Dashboard", name, email });
+  res.render("dashboard", { title: "Dashboard", name, email, projects });
 };
 
 const showUsersPage = async (req, res) => {

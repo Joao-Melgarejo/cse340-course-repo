@@ -100,6 +100,12 @@ CREATE TABLE public.users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE public.project_volunteer (
+    user_id INTEGER NOT NULL REFERENCES public.users (user_id) ON DELETE CASCADE,
+    project_id INTEGER NOT NULL REFERENCES public.project (project_id) ON DELETE CASCADE,
+    PRIMARY KEY (user_id, project_id)
+);
+
 COMMIT;
 
 -- Expected: 3 organizations, 15 projects, 5 projects per organization.
